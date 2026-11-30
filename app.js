@@ -2,15 +2,14 @@
    Nothing moves on its own: every effect starts from a hover, focus or click.
    With "Reduce Motion" on, effects become simple color / size changes. */
 
-/* ================= APP STORE ID: the only place to change =================
-   While this is empty, the home page shows "Coming soon to the App Store".
-   When the app is live, put its numeric App Store ID between the quotes,
-   for example "1234567890" (the digits after "id" in the App Store link).
-   Both buttons on the home page then become "Download on the App Store" links.
+/* ================= APP STORE LINK =========================================
+   Official product page. The home page uses Apple's "Download on the App
+   Store" badge (images/download-on-the-app-store.svg), hosted on this site.
    Optional: save a QR code picture as images/app-store-qr.png and it appears
-   next to each button. If that file is missing, no QR box is shown.
+   next to each badge. If that file is missing, no QR box is shown.
    ========================================================================== */
-var APP_STORE_ID = "";
+var APP_STORE_ID = "6818571347";
+var APP_STORE_URL = "https://apps.apple.com/app/where-you-were/id6818571347";
 
 (function () {
   "use strict";
@@ -339,31 +338,7 @@ var APP_STORE_ID = "";
     s.addEventListener("pointerenter", function () { nudge(s); });
   });
 
-  /* App Store buttons: "Coming soon" until APP_STORE_ID (top of this file) is filled in */
-  var storeId = String(APP_STORE_ID || "").replace(/\D/g, "");
-  if (storeId) {
-    var storeUrl = "https://apps.apple.com/app/id" + storeId;
-    document.querySelectorAll("[data-store-btn]").forEach(function (el) {
-      var a = document.createElement("a");
-      a.className = "store-btn";
-      a.href = storeUrl;
-      a.innerHTML = "<small>Download on the</small>App Store";
-      var row = el.parentNode;
-      el.replaceWith(a);
-      var qr = document.createElement("div");
-      qr.className = "qr";
-      var img = new Image(132, 132);
-      img.className = "qr-img";
-      img.alt = "QR code for Where You Were on the App Store";
-      img.onerror = function () { qr.remove(); };
-      img.src = "images/app-store-qr.png";
-      var label = document.createElement("p");
-      label.className = "qr-label";
-      label.textContent = "Scan to get the app";
-      qr.appendChild(img); qr.appendChild(label);
-      row.appendChild(qr);
-    });
-  }
+  /* A local images/app-store-qr.png can be shown beside the badges later if wanted. */
 
   fillStampIcons(document);
   renderTotals();
