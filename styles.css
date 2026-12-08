@@ -108,7 +108,7 @@ p, li { margin: 0 0 1em; }
 .hero-art { margin-top: 0; margin-right: 0; }
 .eyebrow { font-size: 1.375rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.3rem; }
 .hero h1 { margin-bottom: 0.15em; font-size: clamp(3.25rem, 8vw, 6rem); }
-.tagline { font-size: clamp(1.75rem, 3.4vw, 2.375rem); line-height: 1.3; font-style: italic; margin: 0 0 1.25rem; }
+.tagline { font-size: clamp(1.75rem, 3.4vw, 2.375rem); line-height: 1.3; font-style: italic; margin: 0 0 1.25rem; text-wrap: pretty; text-wrap: balance; }
 .lede { font-size: clamp(1.375rem, 2.2vw, 1.5rem); line-height: 1.55; }
 
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin: 1.75rem 0 0.5rem; }
